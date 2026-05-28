@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="format-detection" content="telephone=no">
+    <title>🎈 六一儿童节快乐！</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(180deg, #FFE5F0 0%, #FFF5E8 50%, #E8F5FF 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .container {
+            position: relative;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 粒子背景 */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 70%);
+            border-radius: 50%;
+            animation: float 15s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.6; }
+            50% { transform: translateY(-100px) rotate(180deg); opacity: 1; }
+        }
+
+        /* 漂浮云朵 */
+        .cloud {
+            position: fixed;
+            background: linear-gradient(180deg, #fff 0%, #f0f0f0 100%);
+            border-radius: 50%;
+            opacity: 0.8;
+            z-index: 2;
+            animation: cloudFloat 20s infinite linear;
+        }
+
+        .cloud::before, .cloud::after {
+            content: '';
+            position: absolute;
+            background: inherit;
+            border-radius: 50%;
+        }
+
+        @keyframes cloudFloat {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(calc(100vw + 100%)); }
+        }
+
+        /* 气球 */
+        .balloon {
+            position: fixed;
+            z-index: 3;
+            animation: balloonFloat 8s infinite ease-in-out;
+        }
+
+        .balloon::before {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 40px;
+            background: linear-gradient(180deg, rgba(0,0,0,0.2) 0%, transparent 100%);
+        }
+
+        @keyframes balloonFloat {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-30px) rotate(5deg); }
+        }
+
+        /* 主卡片 */
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 60px rgba(255, 150, 200, 0.3);
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+            z-index: 10;
+            backdrop-filter: blur(10px);
+            animation: cardAppear 0.8s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes cardAppear {
+            0% { opacity: 0; transform: translateY(50px) scale(0.9); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: rotate(45deg) translate(-50%, -50%); }
+            100% { transform: rotate(45deg) translate(50%, 50%); }
+        }
+
+        .title {
+            font-size: 32px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #FF6B9D 0%, #FFA07A 50%, #FFD700 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            animation: titleBounce 2s infinite;
+        }
+
+        @keyframes titleBounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #FF69B4;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        .question {
+            font-size: 20px;
+            color: #666;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #FFF5F8 0%, #F0F8FF 100%);
+            border-radius: 20px;
+            border: 2px dashed #FFB6C1;
+        }
+
+        /* 选项按钮 */
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 100%;
+        }
+
+        .option-btn {
+            position: relative;
+            padding: 25px 30px;
+            font-size: 20px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            color: white;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .option-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .option-btn:active::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .option-btn:active {
+            transform: scale(0.95);
+        }
+
+        .option-btn:nth-child(1) {
+            background: linear-gradient(135deg, #FF6B9D 0%, #FFB6C1 100%);
+        }
+
+        .option-btn:nth-child(2) {
+            background: linear-gradient(135deg, #FF6B6B 0%, #FFA07A 100%);
+        }
+
+        .option-btn:nth-child(3) {
+            background: linear-gradient(135deg, #4ECDC4 0%, #A8E6CF 100%);
+        }
+
+        /* 结果页 */
+        .result-page {
+            display: none;
+            text-align: center;
+        }
+
+        .result-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: resultIconBounce 1s infinite;
+        }
+
+        @keyframes resultIconBounce {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        .result-title {
+            font-size: 28px;
+            color: #FF6B9D;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .result-message {
+            font-size: 22px;
+            color: #666;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #FFF5F8 0%, #F0FFF4 100%);
+            border-radius: 20px;
+            border: 2px solid #FFB6C1;
+        }
+
+        .result-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .action-btn {
+            padding: 18px 40px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .action-btn.primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .action-btn.secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .action-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* 音乐开关 */
+        .music-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FF6B9D 0%, #FFA07A 100%);
+            border: none;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: 0 4px 15px rgba(255, 107, 157, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            animation: musicPulse 2s infinite;
+        }
+
+        @keyframes musicPulse {
+            0%, 100% { box-shadow: 0 4px 15px rgba(255, 107, 157, 0.4); }
+            50% { box-shadow: 0 4px 25px rgba(255, 107, 157, 0.6); }
+        }
+
+        /* 彩带特效 */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #ff0;
+            animation: confettiFall 3s linear forwards;
+            z-index: 1000;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                opacity: 1;
+                transform: translateY(0) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(100vh) rotate(720deg);
+            }
+        }
+
+        /* 爱心动画 */
+        .heart {
+            position: fixed;
+            font-size: 30px;
+            animation: heartFloat 3s ease-out forwards;
+            z-index: 1000;
+        }
+
+        @keyframes heartFloat {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-200px) scale(1.5);
+            }
+        }
+
+        /* 提示框 */
+        .toast {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: rgba(255, 255, 255, 0.98);
+            padding: 30px 50px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            z-index: 2000;
+            font-size: 24px;
+            font-weight: bold;
+            color: #FF6B9D;
+            animation: toastPop 0.5s ease-out forwards;
+        }
+
+        @keyframes toastPop {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+            50% { transform: translate(-50%, -50%) scale(1.1); }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+
+        /* 页面切换动画 */
+        .page-transition {
+            animation: pageFadeOut 0.5s ease-in-out;
+        }
+
+        @keyframes pageFadeOut {
+            0% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0; transform: scale(0.9); }
+        }
+
+        .page-transition-in {
+            animation: pageFadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes pageFadeIn {
+            0% { opacity: 0; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* 隐藏元素 */
+        .hidden {
+            display: none !important;
+        }
+
+        /* 响应式优化 */
+        @media (max-width: 375px) {
+            .title {
+                font-size: 26px;
+            }
+            .subtitle {
+                font-size: 16px;
+            }
+            .option-btn {
+                font-size: 18px;
+                padding: 20px 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 粒子背景 -->
+    <div class="particles" id="particles"></div>
+
+    <!-- 漂浮云朵 */
+    <div class="cloud" style="top: 10%; width: 120px; height: 60px; animation-duration: 25s;"></div>
+    <div class="cloud" style="top: 30%; width: 100px; height: 50px; animation-duration: 30s; animation-delay: -10s;"></div>
+    <div class="cloud" style="top: 60%; width: 140px; height: 70px; animation-duration: 28s; animation-delay: -5s;"></div>
+
+    <!-- 气球 -->
+    <div class="balloon" style="top: 80%; left: 10%; font-size: 40px;">🎈</div>
+    <div class="balloon" style="top: 70%; left: 90%; font-size: 35px; animation-delay: -2s;">🎈</div>
+    <div class="balloon" style="top: 85%; left: 20%; font-size: 30px; animation-delay: -4s;">🎈</div>
+    <div class="balloon" style="top: 75%; left: 80%; font-size: 45px; animation-delay: -6s;">🎈</div>
+
+    <!-- 音乐开关 -->
+    <button class="music-toggle" id="musicToggle" onclick="toggleMusic()">
+        🎵
+    </button>
+
+    <!-- 主容器 -->
+    <div class="container">
+        <!-- 选择页 -->
+        <div class="card" id="selectPage">
+            <h1 class="title">🎈 六一儿童节快乐！</h1>
+            <p class="subtitle">"今天你准备怎么宠我？😋"</p>
+            
+            <div class="question">
+                请选择你的六一礼物 👇
+            </div>
+
+            <div class="options">
+                <button class="option-btn" onclick="selectOption('奶茶', '你也太懂我了吧！🧋')">
+                    🧋 请我喝奶茶
+                </button>
+                <button class="option-btn" onclick="selectOption('旺仔', '旺仔配六一，快乐翻倍！🥤')">
+                    🥤 请我喝旺仔
+                </button>
+                <button class="option-btn" onclick="selectOption('冰淇淋', '夏天和冰淇淋最配啦！🍦')">
+                    🍦 请我吃冰淇淋
+                </button>
+            </div>
+        </div>
+
+        <!-- 结果页 -->
+        <div class="card result-page" id="resultPage">
+            <div class="result-icon">🎉</div>
+            <h2 class="result-title">你已经成功领取六一任务</h2>
+            <div class="result-message" id="resultMessage"></div>
+            
+            <div class="result-actions">
+                <button class="action-btn primary" onclick="shareToFriend()">
+                    📤 分享给朋友
+                </button>
+                <button class="action-btn secondary" onclick="resetPage()">
+                    🔄 重新选择
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 提示框 -->
+    <div class="toast hidden" id="toast"></div>
+
+    <script>
+        // 背景音乐（使用 Base64 编码的简单音频）
+        let isMusicPlaying = false;
+        let audio = null;
+
+        // 创建简单的音频上下文
+        function initAudio() {
+            try {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audio = new AudioContext();
+            } catch (e) {
+                console.log('Audio context not supported');
+            }
+        }
+
+        function toggleMusic() {
+            const btn = document.getElementById('musicToggle');
+            if (isMusicPlaying) {
+                if (audio) audio.suspend();
+                btn.innerHTML = '🔇';
+                btn.style.animation = 'none';
+            } else {
+                if (audio) audio.resume();
+                btn.innerHTML = '🎵';
+                btn.style.animation = 'musicPulse 2s infinite';
+            }
+            isMusicPlaying = !isMusicPlaying;
+        }
+
+        // 初始化粒子背景
+        function initParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                const size = Math.random() * 20 + 10;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        // 选择选项
+        function selectOption(choice, message) {
+            // 播放庆祝动画
+            createConfetti();
+            createHearts();
+
+            // 显示提示
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.remove('hidden');
+
+            // 页面切换动画
+            setTimeout(() => {
+                const selectPage = document.getElementById('selectPage');
+                selectPage.classList.add('page-transition');
+
+                setTimeout(() => {
+                    selectPage.classList.add('hidden');
+                    const resultPage = document.getElementById('resultPage');
+                    resultPage.style.display = 'block';
+                    resultPage.classList.add('page-transition-in');
+                    
+                    // 设置结果消息
+                    document.getElementById('resultMessage').innerHTML = 
+                        `你选择了：<strong style="color: #FF6B9D; font-size: 26px;">${choice}</strong><br><br>${message}`;
+                }, 500);
+            }, 1500);
+        }
+
+        // 创建彩带特效
+        function createConfetti() {
+            const colors = ['#FF6B9D', '#FFA07A', '#FFD700', '#4ECDC4', '#A8E6CF', '#FF6B6B'];
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                    confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                    document.body.appendChild(confetti);
+
+                    // 清理
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 30);
+            }
+        }
+
+        // 创建爱心动画
+        function createHearts() {
+            const hearts = ['❤️', '💖', '💗', '💕', '💓'];
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.top = Math.random() * 50 + 50 + 'vh';
+                    heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                    document.body.appendChild(heart);
+
+                    // 清理
+                    setTimeout(() => heart.remove(), 3000);
+                }, i * 100);
+            }
+        }
+
+        // 重新选择
+        function resetPage() {
+            const resultPage = document.getElementById('resultPage');
+            const selectPage = document.getElementById('selectPage');
+
+            resultPage.classList.add('page-transition');
+            
+            setTimeout(() => {
+                resultPage.classList.add('hidden');
+                resultPage.style.display = 'none';
+                resultPage.classList.remove('page-transition');
+                
+                selectPage.classList.remove('hidden');
+                selectPage.classList.remove('page-transition');
+                selectPage.classList.add('page-transition-in');
+                
+                setTimeout(() => {
+                    selectPage.classList.remove('page-transition-in');
+                }, 500);
+            }, 500);
+        }
+
+        // 分享给朋友
+        function shareToFriend() {
+            // 微信分享模拟
+            const toast = document.getElementById('toast');
+            toast.textContent = '📤 点击右上角... 分享给朋友吧！';
+            toast.classList.remove('hidden');
+            
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2000);
+
+            // 如果是在微信环境中，可以调用微信 JS-SDK
+            if (typeof wx !== 'undefined') {
+                wx.updateAppMessageShareData({
+                    title: '🎈 六一儿童节快乐！',
+                    desc: '今天你准备怎么宠我？快来给我选礼物吧！😋',
+                    link: window.location.href,
+                    imgUrl: ''
+                });
+            }
+        }
+
+        // 初始化
+        window.onload = function() {
+            initParticles();
+            initAudio();
+            
+            // 微信浏览器优化
+            if (/micromessenger/i.test(navigator.userAgent)) {
+                document.body.style.paddingTop = '20px';
+            }
+        };
+
+        // 阻止微信下拉刷新
+        document.body.addEventListener('touchmove', function(e) {
+            if (e.touches.length > 1 || e.scale !== 1) {
+                return;
+            }
+            // 允许在内容区域滚动，但阻止整体页面下拉
+            if (e.target === document.body) {
+                e.preventDefault();
+            }
+        }, { passive: false });
+    </script>
+</body>
+</html>
